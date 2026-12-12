@@ -232,7 +232,7 @@ importers:
         version: 18.0.10
       drizzle-orm:
         specifier: ^0.45.0
-        version: 0.45.4(@opentelemetry/api@1.10.0)(@types/pg@8.15.6)(postgres@3.4.10)
+        version: 0.45.4(@opentelemetry/api@1.10.0)(@types/pg@8.15.6)(postgres@3.4.11)
       hono:
         specifier: ^4.11.9
         version: 4.13.24
@@ -247,7 +247,7 @@ importers:
         version: 10.4.0
       postgres:
         specifier: ^3.4.7
-        version: 3.4.10
+        version: 3.4.11
       react:
         specifier: 19.3.1
         version: 19.3.1
@@ -3560,8 +3560,8 @@ packages:
     resolution: {integrity: sha512-9ZhXKM/rw350N1ovuWHbGxnGh/SNJ4cnxHiM0rxE4VN41wsg8P8zWn9hv/buK00RP4WvlOyr/RBDiptyxVbkZQ==}
     engines: {node: '>=0.10.0'}
 
-  postgres@3.4.10:
-    resolution: {integrity: sha512-BqCyGqTstLoPKOVRaSRpMfxqyLo7vT0Emnj2w+qUBXoMotWHHj9Vau7+7zYkqaY6OgNAJHGxo59OrcUnOqqJnQ==}
+  postgres@3.4.11:
+    resolution: {integrity: sha512-Nq+91BoO4YpEuINyPO+Vq61gyZSqLnhYxxlmTM4yFnJNljC8awbwLlIfUyWlLFLb05Vkx3pPfv6FSvCu/CA2CA==}
     engines: {node: '>=12'}
 
   prelude-ls@1.2.1:
@@ -6568,11 +6568,11 @@ snapshots:
       esbuild: 0.25.12
       tsx: 4.23.15
 
-  drizzle-orm@0.45.4(@opentelemetry/api@1.10.0)(@types/pg@8.15.6)(postgres@3.4.10):
+  drizzle-orm@0.45.4(@opentelemetry/api@1.10.0)(@types/pg@8.15.6)(postgres@3.4.11):
     optionalDependencies:
       '@opentelemetry/api': 1.10.0
       '@types/pg': 8.15.6
-      postgres: 3.4.10
+      postgres: 3.4.11
 
   dunder-proto@1.0.1:
     dependencies:
@@ -7587,7 +7587,7 @@ snapshots:
     dependencies:
       xtend: 4.0.2
 
-  postgres@3.4.10: {}
+  postgres@3.4.11: {}
 
   prelude-ls@1.2.1: {}
 
