@@ -45,7 +45,7 @@
     "@playwright/test": "1.66.1",
     "@tanstack/router-plugin": "1.170.2",
     "@types/d3": "7.4.3",
-    "@types/node": "24.19.5",
+    "@types/node": "26.6.12",
     "@types/nodemailer": "8.0.2",
     "@types/react": "19.3.4",
     "@types/react-dom": "19.3.0",
