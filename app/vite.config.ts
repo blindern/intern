@@ -31,12 +31,12 @@ export default defineConfig({
       "/intern/arrplan.ics": {
         target: calendarApiUrl,
         changeOrigin: true,
-        rewrite: (path) => path.replace("/intern/", "/"),
+        rewrite: () => "/events.ics",
       },
       "/intern/kalender.ical": {
         target: calendarApiUrl,
         changeOrigin: true,
-        rewrite: (path) => path.replace("/intern/", "/"),
+        rewrite: () => "/events.ics",
       },
       // Rewrite dotted matmeny.ics to dash route handled by TanStack Start
       "/intern/api/matmeny.ics": {
