@@ -14,7 +14,7 @@ import { AuthProvider } from "../features/auth/hooks.js"
 import { FlashesProvider } from "../hooks/useFlashes.js"
 import { TitleProvider } from "../hooks/useTitle.js"
 import { Template } from "../components/Template.js"
-import "../styles/frontend.scss"
+import "../styles/index.css"
 
 const AUTH_ERROR_MESSAGE = "Denne siden krever at du logger inn."
 // AppError messages are expected client errors (auth, forbidden, not found,

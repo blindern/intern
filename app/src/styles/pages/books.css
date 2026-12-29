@@ -1,0 +1,80 @@
+.books_list {
+  max-width: 600px;
+  margin: 0 auto;
+
+  .book a {
+    position: relative;
+    display: block;
+    padding: 10px;
+    margin-top: 10px;
+    overflow: hidden;
+    text-decoration: none;
+    background-color: var(--info-bg-light);
+    border-radius: 5px;
+
+    &:hover {
+      background-color: #e1f1f9;
+    }
+  }
+
+  .thumb {
+    float: right;
+    min-width: 62px;
+    min-height: 1px;
+    text-align: right;
+  }
+
+  .bookdata {
+    margin-right: 72px;
+  }
+
+  .title,
+  .pubdate,
+  .room,
+  .section {
+    display: inline;
+  }
+
+  .subtitle {
+    color: #555;
+  }
+
+  .authors,
+  .pubdate,
+  .placeinfo {
+    color: #aaa;
+  }
+
+  .placeinfo {
+    margin-top: 5px;
+    margin-right: 72px;
+    font-size: 90%;
+
+    &::before {
+      content: "Plassering: ";
+    }
+  }
+
+  .section,
+  .pubdate {
+    &::before {
+      content: "(";
+    }
+
+    &::after {
+      content: ")";
+    }
+  }
+}
+
+.book-details {
+  --left: 9;
+}
+
+.book-barcode-form {
+  --left: 10;
+
+  .btn {
+    width: 100%;
+  }
+}

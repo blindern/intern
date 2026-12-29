@@ -43,7 +43,7 @@ function EditBookForm({ book }: { book: Book }) {
 
   return (
     <FormProvider {...methods}>
-      <div className="form-horizontal">
+      <div className="form-cols-sm">
         <form onSubmit={methods.handleSubmit(onSubmit)}>
           <BookFields.TitleField autoFocus />
           <BookFields.SubtitleField />
@@ -54,8 +54,8 @@ function EditBookForm({ book }: { book: Book }) {
           <BookFields.BibSectionField />
           <BookFields.IsbnField />
           <BookFields.BibCommentField rows={5} />
-          <div className="form-group">
-            <div className="col-sm-8 col-sm-offset-3">
+          <div className="form-row">
+            <div>
               <input
                 className="btn btn-primary"
                 type="submit"

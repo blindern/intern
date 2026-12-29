@@ -8,7 +8,7 @@ export function ArrplanHomeBox() {
   const { isPending, isError, error, data: arrplan } = useArrplanNext()
 
   return (
-    <Link to="/arrplan" className="index-arrplan">
+    <Link to="/arrplan" className="index-box">
       <h4>Neste på arrangementplanen</h4>
       {isPending ? (
         <Loading />

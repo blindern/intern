@@ -27,8 +27,8 @@ export function Flashes() {
             classNames="flash"
             nodeRef={ref}
           >
-            <div className="flash-wrap" ref={ref}>
-              <div className={`flash-inner bg-${flash.type}`}>
+            <div className="flash" ref={ref}>
+              <div className={`flash-inner flash-${flash.type}`}>
                 <b>{formatDate(flash.date, "HH:mm:ss")}:</b> {flash.message}
               </div>
             </div>

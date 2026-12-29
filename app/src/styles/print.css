@@ -1,0 +1,61 @@
+.visible-print-block {
+  display: none;
+}
+
+@media print {
+  *,
+  *::before,
+  *::after {
+    color: #000 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+  }
+
+  /* Hides the panel border behind tables wider than the panel */
+  .table :is(th, td) {
+    background: #fff !important;
+  }
+
+  .navbar,
+  .hidden-print {
+    display: none;
+  }
+
+  .visible-print-block {
+    display: block;
+  }
+
+  .page {
+    padding-top: 0;
+  }
+
+  .page-header,
+  .page-header h1 {
+    margin-top: 0;
+  }
+
+  a[href]::after {
+    content: " (" attr(href) ")";
+  }
+
+  a[href^="#"]::after {
+    content: "";
+  }
+
+  tr,
+  img {
+    break-inside: avoid;
+  }
+
+  p,
+  h2,
+  h3 {
+    orphans: 3;
+    widows: 3;
+  }
+
+  h2,
+  h3 {
+    break-after: avoid;
+  }
+}

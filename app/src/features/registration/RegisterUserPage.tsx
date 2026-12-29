@@ -60,7 +60,7 @@ function HelpBlockError({ name }: { name: FieldName<RegisterData> }) {
 }
 
 function CustomField({
-  containerClassName,
+  className,
   id,
   name,
   placeholder,
@@ -68,7 +68,7 @@ function CustomField({
   helpBlock,
   type = "text",
 }: {
-  containerClassName: string
+  className?: string
   id?: string
   name: keyof RegisterData
   placeholder: string
@@ -82,7 +82,7 @@ function CustomField({
   } = useFormContext<RegisterData>()
   const hasErrors: boolean = get(errors, name)
   return (
-    <div className={classNames(containerClassName, { "has-error": hasErrors })}>
+    <div className={classNames(className, { "has-error": hasErrors })}>
       <input
         {...register(name)}
         type={type}
@@ -133,16 +133,12 @@ function RegisterForm() {
     <FormProvider {...methods}>
       <form
         onSubmit={methods.handleSubmit(onSubmit)}
-        className="form-horizontal"
-        role="form"
+        className="form-cols-lg"
         autoComplete="off"
       >
-        <div className="form-group">
-          <label htmlFor="regform_username" className="col-lg-4 control-label">
-            Brukernavn
-          </label>
+        <div className="form-row">
+          <label htmlFor="regform_username">Brukernavn</label>
           <CustomField
-            containerClassName="col-lg-8"
             id="regform_username"
             name="username"
             placeholder="Brukernavn"
@@ -155,50 +151,39 @@ function RegisterForm() {
             }
           />
         </div>
-        <div className="form-group">
-          <label htmlFor="regform_fornavn" className="col-lg-4 control-label">
-            Fullt navn
-          </label>
+        <div className="form-row">
+          <label htmlFor="regform_fornavn">Fullt navn</label>
           <CustomField
             id="regform_fornavn"
-            containerClassName="col-lg-4"
+            className="span-4"
             name="firstname"
             placeholder="Fornavn"
           />
           <CustomField
-            containerClassName="col-lg-4"
+            className="span-4"
             name="lastname"
             placeholder="Etternavn"
           />
         </div>
-        <div className="form-group">
-          <label htmlFor="regform_email" className="col-lg-4 control-label">
-            E-post
-          </label>
+        <div className="form-row">
+          <label htmlFor="regform_email">E-post</label>
           <CustomField
-            containerClassName="col-lg-8"
             id="regform_email"
             name="email"
             placeholder="E-postadresse"
           />
         </div>
-        <div className="form-group">
-          <label htmlFor="regform_phone" className="col-lg-4 control-label">
-            Mobil (valgfritt)
-          </label>
+        <div className="form-row">
+          <label htmlFor="regform_phone">Mobil (valgfritt)</label>
           <CustomField
-            containerClassName="col-lg-8"
             id="regform_phone"
             name="phone"
             placeholder="Mobilnummer (valgfritt)"
           />
         </div>
-        <div className="form-group">
-          <label htmlFor="regform_pw" className="col-lg-4 control-label">
-            Passord
-          </label>
+        <div className="form-row">
+          <label htmlFor="regform_pw">Passord</label>
           <CustomField
-            containerClassName="col-lg-8"
             id="regform_pw"
             name="password"
             placeholder="Passord"
@@ -211,8 +196,8 @@ function RegisterForm() {
             }
           />
         </div>
-        <div className="form-group">
-          <div className="col-lg-offset-4 col-lg-8">
+        <div className="form-row">
+          <div>
             <input
               type="submit"
               value={
@@ -239,28 +224,26 @@ export function RegisterUserPage() {
   return (
     <>
       <PageTitle title="Registrering for beboere/GB-ere" />
-      <div className="row">
-        <div className="col-md-6">
-          <p>
-            Dette er en tjeneste for beboere ved Blindern Studenterhjem. Har du
-            øvrige spørsmål ta kontakt med{" "}
-            <a href="https://www.blindern-studenterhjem.no/kontakt/">
-              hjemmets administrasjon
-            </a>
-            .
-          </p>
-          <p>
-            Du vil kunne bruke dette brukernavnet og passordet til å logge inn
-            på forskjellige tjenester på BS (som f.eks. printeren i biblionette,
-            wikien og Blindernåret). Vi omtaler denne brukeren som din{" "}
-            <em>Foreningsbruker</em>.
-          </p>
-          <p style={{ color: "#FF0000" }}>
-            Opplysningene du oppgir, med unntak av passord, vil bli gjort kjent
-            for andre brukere.
-          </p>
-          <RegisterForm />
-        </div>
+      <div className="half-width">
+        <p>
+          Dette er en tjeneste for beboere ved Blindern Studenterhjem. Har du
+          øvrige spørsmål ta kontakt med{" "}
+          <a href="https://www.blindern-studenterhjem.no/kontakt/">
+            hjemmets administrasjon
+          </a>
+          .
+        </p>
+        <p>
+          Du vil kunne bruke dette brukernavnet og passordet til å logge inn på
+          forskjellige tjenester på BS (som f.eks. printeren i biblionette,
+          wikien og Blindernåret). Vi omtaler denne brukeren som din{" "}
+          <em>Foreningsbruker</em>.
+        </p>
+        <p style={{ color: "#FF0000" }}>
+          Opplysningene du oppgir, med unntak av passord, vil bli gjort kjent
+          for andre brukere.
+        </p>
+        <RegisterForm />
       </div>
     </>
   )

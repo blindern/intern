@@ -59,7 +59,7 @@ export function AccountsList({
   }, [data, rawdata])
 
   return (
-    <div className="col-md-6 printergroup">
+    <div>
       <h2>Konteringsliste for FBS</h2>
       <table
         className="table table-striped table-condensed"

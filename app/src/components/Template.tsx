@@ -58,7 +58,7 @@ function Dropdown({
           setOpen((v) => !v)
         }}
       >
-        {label} <b className="caret" />
+        {label}
       </a>
       <ul className="dropdown-menu" onClick={close}>
         {children}
@@ -79,34 +79,27 @@ export function Template({ children }: { children: ReactNode }) {
 
   return (
     <>
-      <div className="tmpl-wrap">
-        <div className="navbar navbar-default navbar-fixed-top">
+      <div className="page">
+        <nav className="navbar">
           <div className="container">
-            <div className="navbar-header">
-              <button
-                type="button"
-                className="navbar-toggle"
-                onClick={() => setNavOpen((v) => !v)}
-              >
-                <span className="icon-bar" />
-                <span className="icon-bar" />
-                <span className="icon-bar" />
-              </button>
-              <Link
-                className="navbar-brand"
-                to="/"
-                title="Foreningen Blindern Studenterhjem"
-              >
-                FBS
-              </Link>
-            </div>
-            <div
-              className={classNames("navbar-collapse", {
-                collapse: !navOpen,
-                in: navOpen,
-              })}
+            <button
+              type="button"
+              className="navbar-toggle"
+              onClick={() => setNavOpen((v) => !v)}
             >
-              <ul className="nav navbar-nav">
+              <span />
+              <span />
+              <span />
+            </button>
+            <Link
+              className="navbar-brand"
+              to="/"
+              title="Foreningen Blindern Studenterhjem"
+            >
+              FBS
+            </Link>
+            <div className={classNames("navbar-menu", { open: navOpen })}>
+              <ul>
                 <MenuLink to="/arrplan">Arrangementplan</MenuLink>
                 <MenuLink to="/books">Biblioteket</MenuLink>
                 <Dropdown label="Brukere og grupper">
@@ -126,7 +119,7 @@ export function Template({ children }: { children: ReactNode }) {
                   <MenuLink to="/printer/statistikk">Statistikk</MenuLink>
                 </Dropdown>
               </ul>
-              <ul className="nav navbar-nav navbar-right">
+              <ul>
                 {authInfo.isLoading ? (
                   <li className="navbar-text">Laster ...</li>
                 ) : authInfo.isError ? (
@@ -157,14 +150,14 @@ export function Template({ children }: { children: ReactNode }) {
               </ul>
             </div>
           </div>
-        </div>
+        </nav>
 
-        <div className="tmpl-wrap-container container">
+        <div className="container">
           <Flashes />
 
           {title && title !== "FBS" && (
-            <div className="tmpl-page-header page-header">
-              <h1 className="tmpl-page-title">{title}</h1>
+            <div className="page-header">
+              <h1>{title}</h1>
             </div>
           )}
 
@@ -172,20 +165,18 @@ export function Template({ children }: { children: ReactNode }) {
         </div>
       </div>
 
-      <div className="tmpl-footer hidden-print">
-        <div className="tmpl-footer-container container">
-          <div className="tmpl-credit-text text-muted">
-            <a href="/">Foreningen Blindern Studenterhjem</a> - Org.nr{" "}
-            <a href="https://w2.brreg.no/enhet/sok/detalj.jsp?orgnr=982118387">
-              982 118 387
-            </a>{" "}
-            - Kontakt{" "}
-            <a href="mailto:it-gruppa@foreningenbs.no">
-              it-gruppa@foreningenbs.no
-            </a>{" "}
-            ved henvendelser vedr. denne siden -{" "}
-            <a href="https://github.com/blindern/intern">GitHub-prosjekt</a>
-          </div>
+      <div className="footer hidden-print">
+        <div className="container">
+          <a href="/">Foreningen Blindern Studenterhjem</a> - Org.nr{" "}
+          <a href="https://w2.brreg.no/enhet/sok/detalj.jsp?orgnr=982118387">
+            982 118 387
+          </a>{" "}
+          - Kontakt{" "}
+          <a href="mailto:it-gruppa@foreningenbs.no">
+            it-gruppa@foreningenbs.no
+          </a>{" "}
+          ved henvendelser vedr. denne siden -{" "}
+          <a href="https://github.com/blindern/intern">GitHub-prosjekt</a>
         </div>
       </div>
     </>

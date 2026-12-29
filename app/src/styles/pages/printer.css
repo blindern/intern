@@ -18,7 +18,6 @@
   }
 }
 
-
 .printer-stats-chart {
   * {
     font-size: 12px;
@@ -32,4 +31,9 @@
   .bar:hover {
     opacity: 0.8;
   }
+}
+
+.printer-form {
+  --label: 2;
+  --field: 10;
 }

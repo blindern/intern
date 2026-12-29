@@ -5,7 +5,6 @@ import { GroupLink } from "../../components/GroupLink.js"
 import { UserLink } from "../../components/UserLink.js"
 import { useUserList } from "./hooks.js"
 import { PageTitle } from "../../hooks/useTitle.js"
-import "../../styles/pages/users.scss"
 
 type UserDetails = Awaited<ReturnType<typeof useUserList>>["data"] extends
   (infer T)[] | undefined

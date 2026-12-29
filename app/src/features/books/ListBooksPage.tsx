@@ -139,7 +139,7 @@ export function ListBooksPage() {
 
       <div className="books_list">
         <form>
-          <div className="form-group">
+          <div className="form-row">
             <input
               type="text"
               className="form-control"

@@ -72,19 +72,6 @@ export default defineConfig({
     spaHeadScriptsFix(),
   ],
   base: "/intern/",
-  css: {
-    preprocessorOptions: {
-      scss: {
-        silenceDeprecations: [
-          "import",
-          "global-builtin",
-          "color-functions",
-          "slash-div",
-          "if-function",
-        ],
-      },
-    },
-  },
 
   esbuild: {
     jsx: "automatic",

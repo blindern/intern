@@ -29,7 +29,6 @@ function SearchDropdown({
     <ul
       className="dropdown-menu"
       style={{
-        display: "block",
         width: "100%",
         maxHeight: 200,
         overflowY: "auto",
@@ -211,7 +210,7 @@ export function GroupPage({ name }: { name: string }) {
       <PageTitle title={`Gruppe: ${group.name ?? group.unique_id}`} />
 
       {canManage && (
-        <div className="pull-right">
+        <div className="page-actions">
           <button
             type="button"
             className="btn btn-sm btn-default"

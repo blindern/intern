@@ -15,7 +15,7 @@ export function Pagination({
 }) {
   return (
     <nav className="text-center">
-      <ul className="pagination center">
+      <ul className="pagination">
         <li>
           <a onClick={firstPage}>&laquo;</a>
         </li>

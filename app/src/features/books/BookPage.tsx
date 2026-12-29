@@ -65,7 +65,7 @@ export function BookPage({ id }: { id: string }) {
   return (
     <>
       <PageTitle title={bookTitle(book)} />
-      <p className="pull-right">
+      <p className="page-actions">
         <Link className="btn btn-success" to="/books/register">
           Registrer ny bok
         </Link>{" "}
@@ -81,8 +81,8 @@ export function BookPage({ id }: { id: string }) {
 
       {bookAdmin && !book?.bibBarcode && <SetBarcode book={book} />}
 
-      <div className="row">
-        <div className="col-sm-9">
+      <div className="split book-details">
+        <div>
           {book.bibRoom && (
             <p className="text-muted">
               Denne boka finner du i rommet{" "}
@@ -136,7 +136,7 @@ export function BookPage({ id }: { id: string }) {
             )}
           </dl>
         </div>
-        <div className="col-sm-3">
+        <div>
           {book.thumbnail && (
             <p>
               <img src={book.thumbnail} alt="" />

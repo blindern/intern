@@ -67,7 +67,7 @@ function RegisterBook() {
 
   return (
     <FormProvider {...methods}>
-      <div className="form-horizontal">
+      <div className="form-cols-sm">
         <p>
           Dette skjemaet benyttes til å registrere bøker i biblioteket.
           ISBN-søket benytter Google Books til å søke etter bokinformasjon, og
@@ -78,8 +78,8 @@ function RegisterBook() {
           <BookFields.BibRoomField />
           <BookFields.BibSectionField />
           <BookFields.IsbnField autoFocus />
-          <div className="form-group">
-            <div className="col-sm-6 col-sm-offset-3">
+          <div className="form-row">
+            <div>
               <button
                 type="submit"
                 className="btn btn-primary"
@@ -97,8 +97,8 @@ function RegisterBook() {
           <BookFields.PubdateField />
           <BookFields.DescriptionField rows={4} />
           <BookFields.BibCommentField rows={3} />
-          <div className="form-group">
-            <div className="col-sm-8 col-sm-offset-3">
+          <div className="form-row">
+            <div>
               <input
                 type="submit"
                 className="btn btn-primary"

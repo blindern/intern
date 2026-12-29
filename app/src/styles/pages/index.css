@@ -1,0 +1,114 @@
+/* For forsiden */
+
+.index-boxes {
+  > :first-child {
+    margin-bottom: 10px;
+  }
+
+  @media (min-width: 992px) {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: 30px;
+    align-items: start;
+
+    > :first-child {
+      margin-bottom: 0;
+    }
+  }
+}
+
+.index-box {
+  display: block;
+  overflow: hidden;
+  text-align: center;
+  background-color: var(--info-bg-light);
+
+  &,
+  &:hover,
+  &:focus {
+    color: var(--text);
+    text-decoration: none;
+  }
+
+  &:hover {
+    background-color: var(--info-bg);
+  }
+
+  p {
+    margin: 10px;
+  }
+
+  th {
+    text-align: center;
+  }
+}
+
+.index-links {
+  display: flow-root;
+
+  p {
+    position: relative;
+    margin: 10px 0;
+  }
+
+  a {
+    display: block;
+    font-size: 21px;
+    line-height: 100px;
+    color: #23527c;
+    text-align: center;
+    background-color: var(--info-bg);
+
+    &:hover {
+      text-decoration: none;
+      background-color: #afd9ee;
+    }
+
+    > span {
+      display: inline-block;
+      line-height: 1em;
+      vertical-align: middle;
+
+      span {
+        display: block;
+        font-size: 70%;
+        color: #262626;
+      }
+    }
+  }
+
+  + .index-links {
+    margin-top: 15px;
+  }
+
+  @media (min-width: 768px) {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    column-gap: 30px;
+  }
+}
+
+.index-links-small {
+  a {
+    font-size: 17px;
+    line-height: 80px;
+  }
+
+  @media (min-width: 768px) {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+}
+
+.wiki-box {
+  a span {
+    padding-bottom: 20px;
+  }
+
+  input {
+    position: absolute;
+    right: 5px;
+    bottom: 5px;
+    left: 5px;
+    width: calc(100% - 10px);
+  }
+}

@@ -173,10 +173,10 @@ function MatmenyAdmin() {
           <h2 className="panel-title">Redigering av matmenyen</h2>
         </div>
         <div className="panel-body">
-          <div className="form-horizontal">
-            <div className="form-group">
-              <label className="col-md-3 control-label">Velg uke</label>
-              <div className="col-md-9">
+          <div className="form-cols-md">
+            <div className="form-row">
+              <label>Velg uke</label>
+              <div>
                 <select
                   className="form-control"
                   value={currentWeek}
@@ -200,11 +200,9 @@ function MatmenyAdmin() {
                 </select>
               </div>
             </div>
-            <div className="form-group">
-              <label className="col-md-3 control-label">
-                Importer fra menydokument
-              </label>
-              <div className="col-md-9">
+            <div className="form-row">
+              <label>Importer fra menydokument</label>
+              <div>
                 <FileUploader
                   firstDayInCurrentWeek={weeks[currentWeek].start}
                   updateDay={updateDay}
@@ -226,11 +224,9 @@ function MatmenyAdmin() {
               }}
             >
               {Object.entries(weeks[currentWeek].days).map(([date, day]) => (
-                <div key={date} className="form-group">
-                  <label className="col-md-3 control-label">
-                    {formatDate(date, "dddd D. MMM")}
-                  </label>
-                  <div className="col-md-4">
+                <div key={date} className="form-row">
+                  <label>{formatDate(date, "dddd D. MMM")}</label>
+                  <div className="span-4">
                     <input
                       type="text"
                       value={
@@ -243,7 +239,7 @@ function MatmenyAdmin() {
                       placeholder="Matretter, separer med komma"
                     />
                   </div>
-                  <div className="col-md-5">
+                  <div className="span-5">
                     <input
                       type="text"
                       value={modifiedDays[date]?.text ?? day.text ?? ""}
@@ -255,8 +251,8 @@ function MatmenyAdmin() {
                 </div>
               ))}
               {weeksWithChanges.has(currentWeek) && (
-                <div className="form-group">
-                  <div className="col-md-9 col-md-offset-3">
+                <div className="form-row">
+                  <div>
                     <input
                       type="submit"
                       value={

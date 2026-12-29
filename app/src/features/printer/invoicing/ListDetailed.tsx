@@ -11,7 +11,7 @@ export function ListDetailed({ data }: { data: AggregatedData }) {
           {[...section.printers]
             .sort((a, b) => a.printername.localeCompare(b.printername))
             .map((group) => (
-              <div key={group.printername} className="printergroup">
+              <div key={group.printername}>
                 <h2>
                   {section.isBeboer
                     ? "Enkeltbeboere"

@@ -31,12 +31,10 @@ export function NewAccountUser({ account }: { account: Account }) {
         type="text"
         placeholder="Foreningsbruker"
       />
-      <div className="checkbox">
-        <label>
-          <input {...register("notification")} type="checkbox" /> Varsle om
-          e-poster
-        </label>
-      </div>
+      <label className="checkbox">
+        <input {...register("notification")} type="checkbox" /> Varsle om
+        e-poster
+      </label>
       <input className="btn" type="submit" value="Gi tilgang" />
     </form>
   )

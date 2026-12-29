@@ -1,0 +1,13 @@
+@import "./base.css";
+@import "./layout.css";
+@import "./navbar.css";
+@import "./components.css";
+@import "./forms.css";
+@import "./pages/arrplan.css";
+@import "./pages/books.css";
+@import "./pages/bukker.css";
+@import "./pages/dugnaden.css";
+@import "./pages/index.css";
+@import "./pages/printer.css";
+@import "./pages/users.css";
+@import "./print.css";

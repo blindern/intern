@@ -1,0 +1,190 @@
+label {
+  display: inline-block;
+  margin-bottom: 5px;
+  font-weight: 700;
+}
+
+input[type="checkbox"] {
+  margin: 4px 0 0;
+}
+
+.form-control {
+  --field-border: #ccc;
+  --field-focus-border: #66afe9;
+  --field-focus-glow: 0 0 8px rgb(102 175 233 / 0.6);
+
+  display: block;
+  width: 100%;
+  height: 34px;
+  padding: 6px 12px;
+  color: #555;
+  background-color: #fff;
+  border: 1px solid var(--field-border);
+  border-radius: 4px;
+  box-shadow: inset 0 1px 1px rgb(0 0 0 / 0.075);
+  transition:
+    border-color ease-in-out 0.15s,
+    box-shadow ease-in-out 0.15s;
+
+  &:focus {
+    border-color: var(--field-focus-border);
+    outline: 0;
+    box-shadow:
+      inset 0 1px 1px rgb(0 0 0 / 0.075),
+      var(--field-focus-glow);
+  }
+
+  &::placeholder {
+    color: #999;
+    opacity: 1;
+  }
+
+  &:disabled {
+    cursor: not-allowed;
+    background-color: var(--border-light);
+  }
+}
+
+textarea.form-control {
+  height: auto;
+}
+
+input[type="date"].form-control {
+  line-height: 34px;
+}
+
+.input-sm {
+  height: 30px;
+  padding: 5px 10px;
+  font-size: 12px;
+  line-height: 1.5;
+  border-radius: 3px;
+}
+
+.help-block {
+  display: block;
+  margin: 5px 0 10px;
+  color: #737373;
+}
+
+.has-warning {
+  label {
+    color: var(--warning-text);
+  }
+
+  .form-control {
+    --field-border: var(--warning-text);
+    --field-focus-border: #66512c;
+    --field-focus-glow: 0 0 6px #c0a16b;
+  }
+}
+
+.has-error {
+  .help-block {
+    color: var(--danger-text);
+  }
+
+  .form-control {
+    --field-border: var(--danger-text);
+    --field-focus-border: #843534;
+    --field-focus-glow: 0 0 6px #ce8483;
+  }
+}
+
+/*
+ * A label with one or more fields. Stacked on small screens, and on a 12-column
+ * grid from the screen width given by the form-cols class on a parent.
+ */
+.form-row {
+  display: flow-root;
+  grid-template-columns: repeat(12, 1fr);
+  column-gap: 30px;
+  align-items: start;
+  margin-bottom: 15px;
+
+  > * {
+    grid-column: span var(--field);
+  }
+
+  > label {
+    grid-column: span var(--label);
+
+    @media (min-width: 768px) {
+      padding-top: 7px;
+      margin-bottom: 0;
+      text-align: right;
+    }
+  }
+
+  > :first-child:not(label) {
+    grid-column: calc(var(--label) + 1) / span var(--field);
+  }
+}
+
+.form-cols-sm {
+  --label: 3;
+  --field: 6;
+
+  @media (min-width: 768px) {
+    .form-row {
+      display: grid;
+    }
+  }
+}
+
+.form-cols-md {
+  --label: 3;
+  --field: 9;
+
+  @media (min-width: 992px) {
+    .form-row {
+      display: grid;
+    }
+  }
+}
+
+.form-cols-lg {
+  --label: 4;
+  --field: 8;
+
+  @media (min-width: 1200px) {
+    .form-row {
+      display: grid;
+    }
+  }
+}
+
+.form-inline {
+  .checkbox {
+    display: block;
+    margin: 10px 0 7px;
+    font-weight: 400;
+    cursor: pointer;
+  }
+
+  @media (min-width: 768px) {
+    .form-control {
+      display: inline-block;
+      width: auto;
+      vertical-align: middle;
+    }
+
+    .checkbox {
+      display: inline-block;
+      margin: 0;
+      vertical-align: middle;
+    }
+  }
+}
+
+.span-3 {
+  --field: 3;
+}
+
+.span-4 {
+  --field: 4;
+}
+
+.span-5 {
+  --field: 5;
+}

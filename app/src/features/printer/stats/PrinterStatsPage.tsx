@@ -212,7 +212,7 @@ export function PrinterStatsPage() {
         }}
       >
         <div style={{ flex: "1 1 170px" }}>
-          <div className="panel panel-default">
+          <div className="panel">
             <div className="panel-body text-center">
               <div style={{ fontSize: 28, fontWeight: 700 }}>
                 {fmtNum(overview.total_pages)}
@@ -222,7 +222,7 @@ export function PrinterStatsPage() {
           </div>
         </div>
         <div style={{ flex: "1 1 170px" }}>
-          <div className="panel panel-default">
+          <div className="panel">
             <div className="panel-body text-center">
               <div style={{ fontSize: 28, fontWeight: 700 }}>
                 {fmtKr(totalCost)}
@@ -232,7 +232,7 @@ export function PrinterStatsPage() {
           </div>
         </div>
         <div style={{ flex: "1 1 170px" }}>
-          <div className="panel panel-default">
+          <div className="panel">
             <div className="panel-body text-center">
               <div style={{ fontSize: 28, fontWeight: 700 }}>
                 {fmtNum(overview.total_jobs)}
@@ -242,7 +242,7 @@ export function PrinterStatsPage() {
           </div>
         </div>
         <div style={{ flex: "1 1 170px" }}>
-          <div className="panel panel-default">
+          <div className="panel">
             <div className="panel-body text-center">
               <div style={{ fontSize: 28, fontWeight: 700 }}>
                 {overview.total_users}
@@ -252,7 +252,7 @@ export function PrinterStatsPage() {
           </div>
         </div>
         <div style={{ flex: "1 1 170px" }}>
-          <div className="panel panel-default">
+          <div className="panel">
             <div className="panel-body text-center">
               <div style={{ fontSize: 28, fontWeight: 700 }}>{dataYears}</div>
               <div className="text-muted">år med data</div>
@@ -350,8 +350,8 @@ export function PrinterStatsPage() {
       />
 
       {/* Day of week */}
-      <div className="row">
-        <div className="col-md-6">
+      <div className="half-columns">
+        <div>
           <h3>Ukedag</h3>
           <p className="text-muted">Gjennomsnittlig sider per ukedag.</p>
           <BarChart
@@ -366,7 +366,7 @@ export function PrinterStatsPage() {
             height={240}
           />
         </div>
-        <div className="col-md-6">
+        <div>
           <h3>Tid på døgnet</h3>
           <p className="text-muted">Gjennomsnittlig sider per klokketime.</p>
           <BarChart

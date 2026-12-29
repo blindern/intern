@@ -19,7 +19,7 @@ export function MatmenyHomeBox() {
   const { isPending, isError, error, data: matmeny } = useMatmenyHomeData()
 
   return (
-    <Link to="/matmeny" className="index-matmeny">
+    <Link to="/matmeny" className="index-box">
       <h4>Matmeny</h4>
       {isPending ? (
         <Loading />
@@ -27,7 +27,7 @@ export function MatmenyHomeBox() {
         <ErrorMessages error={error} />
       ) : (
         <>
-          <p className="day">
+          <p>
             <b>Dagens matrett</b> ({formatDate(matmeny.today.date, "dddd")}):
             <br />
             <MatmenyDayItem data={matmeny.today.data} />

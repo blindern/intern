@@ -1,0 +1,78 @@
+.container {
+  padding: 0 15px;
+  margin: 0 auto;
+
+  @media (min-width: 768px) {
+    width: 750px;
+  }
+  @media (min-width: 992px) {
+    width: 970px;
+  }
+  @media (min-width: 1200px) {
+    width: 1170px;
+  }
+}
+
+/* Fills the window so the 60px footer stays at the bottom on short pages */
+.page {
+  display: flow-root;
+  min-height: calc(100vh - 60px);
+  padding-top: 60px;
+}
+
+.page-header {
+  padding-bottom: 9px;
+  margin: 40px 0 20px;
+  border-bottom: 1px solid var(--border-light);
+}
+
+/* Buttons shown next to the page header */
+.page-actions {
+  @media (min-width: 768px) {
+    float: right;
+    margin-top: -75px;
+  }
+}
+
+.footer {
+  height: 60px;
+  background-color: #f5f5f5;
+
+  .container {
+    padding-block: 20px;
+    color: var(--text-muted);
+  }
+}
+
+.half-width {
+  @media (min-width: 992px) {
+    width: calc(50% - 15px);
+  }
+}
+
+/* Two columns, stacked on small screens. --left is the width in twelfths. */
+.split {
+  --left: 3;
+  display: flow-root;
+
+  @media (min-width: 768px) {
+    display: grid;
+    grid-template-columns: calc((100% + 30px) * var(--left) / 12 - 30px) 1fr;
+    column-gap: 30px;
+  }
+}
+
+/* Floats, so that short sections fill in beside tall ones */
+.half-columns {
+  display: flow-root;
+  margin: 0 -15px;
+
+  > * {
+    padding: 0 15px;
+
+    @media (min-width: 992px) {
+      float: left;
+      width: 50%;
+    }
+  }
+}

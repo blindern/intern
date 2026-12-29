@@ -28,7 +28,7 @@ function GroupsSection({ user }: { user: UsersApiUser }) {
     <>
       <h2>Grupper</h2>
       <table
-        className="table table-striped nowrap table-condensed"
+        className="table table-striped table-condensed"
         style={{ width: "auto" }}
       >
         <thead>

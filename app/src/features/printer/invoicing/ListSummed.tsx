@@ -11,7 +11,7 @@ export function ListSummed({
   rawdata: PrinterInvoiceResponse
 }) {
   return (
-    <div className="row">
+    <div className="half-columns">
       {data.sections.map((section, sectionidx) => {
         const groups = section.isBeboer
           ? section.printers
@@ -33,7 +33,7 @@ export function ListSummed({
               }))
 
         return (
-          <div key={sectionidx} className="col-md-6 printergroup">
+          <div key={sectionidx}>
             <h2>{section.title}</h2>
 
             {section.isBeboer &&

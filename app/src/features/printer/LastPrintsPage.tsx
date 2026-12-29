@@ -29,7 +29,7 @@ export function LastPrintsPage() {
       {data.length === 0 ? (
         <p>Ingen utskrifter ble funnet.</p>
       ) : (
-        <table className="table table-striped nowrap">
+        <table className="table table-striped">
           <thead>
             <tr>
               <th>Tid</th>

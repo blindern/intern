@@ -26,7 +26,7 @@ export function ListGroupsPage() {
     <>
       <PageTitle title="Grupper" />
       <table
-        className="table table-striped nowrap table-condensed"
+        className="table table-striped table-condensed"
         style={{ width: "auto" }}
       >
         <thead>

@@ -89,16 +89,14 @@ function List({ semesterId, list }: { semesterId: string; list: EventItem[] }) {
           {events.map((event, idx) => (
             <div
               key={idx}
-              className={classNames("row", {
+              className={classNames("split", {
                 oldHappening: event.expired,
                 lowPriority: event.priority === "low",
                 highPriority: event.priority === "high",
               })}
             >
-              <div className="col-sm-3 arrplan-event-date">
-                {event.duration}
-              </div>
-              <div className="col-sm-9">
+              <div className="arrplan-event-date">{event.duration}</div>
+              <div>
                 <EventTitle event={event} />
               </div>
             </div>
@@ -109,7 +107,7 @@ function List({ semesterId, list }: { semesterId: string; list: EventItem[] }) {
       {recurring.length > 0 && (
         <>
           <h3>Øvrige aktiviteter</h3>
-          <div className="alert alert-warning">
+          <div className="alert-warning">
             <strong>OBS!</strong> Denne oversikten inneholder arrangementer som
             har vært avholdt også tidligere i semesteret og som ikke lenger
             avholdes. Se{" "}
@@ -119,11 +117,9 @@ function List({ semesterId, list }: { semesterId: string; list: EventItem[] }) {
             for en mer nøyaktig oversikt.
           </div>
           {recurring.map((event, idx) => (
-            <div key={idx} className="row">
-              <div className="col-sm-3 arrplan-event-date">
-                {event.duration}
-              </div>
-              <div className="col-sm-9">
+            <div key={idx} className="split">
+              <div className="arrplan-event-date">{event.duration}</div>
+              <div>
                 <EventTitle event={event} />
               </div>
             </div>
@@ -160,7 +156,6 @@ function List({ semesterId, list }: { semesterId: string; list: EventItem[] }) {
       <p style={{ textAlign: "center" }}>
         <img
           src="/intern/assets/images/arrplan/googlecal.png"
-          className="img-responsive img-thumbnail"
           alt="Eksempel med Google Calendar"
         />
       </p>

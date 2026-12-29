@@ -51,10 +51,10 @@ export function PrinterInvoicingPage() {
   return (
     <>
       <PageTitle title="Fakturering av utskrifter" />
-      <div className="form-horizontal hidden-print">
-        <div className="row form-group">
-          <label className="col-md-2 control-label">Visningsmodus</label>
-          <div className="col-md-10">
+      <div className="form-cols-md printer-form hidden-print">
+        <div className="form-row">
+          <label>Visningsmodus</label>
+          <div>
             <select
               name="format"
               value={viewType}
@@ -68,9 +68,9 @@ export function PrinterInvoicingPage() {
             </select>
           </div>
         </div>
-        <div className="row form-group">
-          <label className="col-md-2 control-label">Tidsperiode</label>
-          <div className="col-md-3">
+        <div className="form-row">
+          <label>Tidsperiode</label>
+          <div className="span-3">
             <input
               className="form-control"
               placeholder="yyyy-mm-dd"
@@ -79,7 +79,7 @@ export function PrinterInvoicingPage() {
               onChange={(ev) => setDateFrom(ev.target.value)}
             />
           </div>
-          <div className="col-md-3">
+          <div className="span-3">
             <input
               className="form-control"
               placeholder="yyyy-mm-dd"
@@ -89,8 +89,8 @@ export function PrinterInvoicingPage() {
             />
           </div>
         </div>
-        <div className="row form-group">
-          <div className="col-md-offset-2 col-md-10">
+        <div className="form-row">
+          <div>
             <button onClick={() => changeMonth(-1)}>
               &laquo; En måned tilbake
             </button>{" "}

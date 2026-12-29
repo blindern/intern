@@ -14,7 +14,7 @@ export function SetBarcode({ book }: { book: Book }) {
   }
 
   return (
-    <div className="panel panel-default panel-warning">
+    <div className="panel panel-warning">
       <div className="panel-heading">
         <h3 className="panel-title">Mangler strekkode</h3>
       </div>
@@ -30,8 +30,8 @@ export function SetBarcode({ book }: { book: Book }) {
             registerBarcode()
           }}
         >
-          <div className="row">
-            <div className="col-sm-10">
+          <div className="split book-barcode-form">
+            <div>
               <input
                 type="text"
                 className="form-control"
@@ -41,10 +41,10 @@ export function SetBarcode({ book }: { book: Book }) {
                 autoFocus
               />
             </div>
-            <div className="col-sm-2">
+            <div>
               <input
                 type="submit"
-                className="form-control btn-primary"
+                className="btn btn-primary"
                 value="Registrer"
               />
             </div>

@@ -134,7 +134,7 @@ export function RegistrationRequestsPage() {
   return (
     <>
       <PageTitle title="Registreringsforespørsler" />
-      <ul className="nav nav-tabs" style={{ marginBottom: 15 }}>
+      <ul className="tabs">
         <li className={tab === "pending" ? "active" : ""}>
           <a
             href="#"
@@ -143,10 +143,7 @@ export function RegistrationRequestsPage() {
               setTab("pending")
             }}
           >
-            Ventende{" "}
-            {pendingQuery.data && (
-              <span className="badge">{pendingQuery.data.length}</span>
-            )}
+            Ventende {pendingQuery.data?.length}
           </a>
         </li>
         <li className={tab === "all" ? "active" : ""}>
@@ -198,18 +195,18 @@ export function RegistrationRequestsPage() {
                 ) : (
                   <td>
                     {req.status === "approved" && (
-                      <span className="label label-success">
+                      <>
                         Godkjent ({req.groupName}) av {req.processedBy}{" "}
                         {req.processedAt &&
                           new Date(req.processedAt).toLocaleString("nb-NO")}
-                      </span>
+                      </>
                     )}
                     {req.status === "rejected" && (
-                      <span className="label label-danger">
+                      <>
                         Avvist av {req.processedBy}{" "}
                         {req.processedAt &&
                           new Date(req.processedAt).toLocaleString("nb-NO")}
-                      </span>
+                      </>
                     )}
                   </td>
                 )}

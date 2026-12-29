@@ -8,7 +8,7 @@ Internal tools app for Blindern Studenterhjem (foreningenbs.no/intern/). Monorep
 
 ## Architecture
 
-- **App** (`app/`): TanStack Start (SPA mode), React, TypeScript, Vite, Hono server. Serves the SPA at `/intern/` and API routes at `/intern/api/`. Uses Drizzle ORM with PostgreSQL. Auth via SAML2. Server-only code in `src/server/`. Routes use TanStack Router file-based routing in `src/routes/`. Models use 24-char hex string IDs (MongoDB ObjectId format). React Query for data fetching, React Hook Form, Bootstrap Sass 3.
+- **App** (`app/`): TanStack Start (SPA mode), React, TypeScript, Vite, Hono server. Serves the SPA at `/intern/` and API routes at `/intern/api/`. Uses Drizzle ORM with PostgreSQL. Auth via SAML2. Server-only code in `src/server/`. Routes use TanStack Router file-based routing in `src/routes/`. Models use 24-char hex string IDs (MongoDB ObjectId format). React Query for data fetching, React Hook Form, plain CSS (no CSS framework).
 - **Calendar API** (`calendar-api/`): Elysia (Node.js), TypeScript. Aggregates Confluence + historical calendar data. Exposes JSON and iCalendar endpoints.
 
 ### App structure (`app/src/`)
@@ -22,7 +22,7 @@ Internal tools app for Blindern Studenterhjem (foreningenbs.no/intern/). Monorep
 - `server/` — server-only code: database, auth, email, SAML2, session, env config.
 - `components/` — shared React components used across features.
 - `hooks/` — shared React hooks (title management, flash messages).
-- `styles/` — SCSS stylesheets (Bootstrap 3 based).
+- `styles/` — plain CSS, imported from `index.css`. Colors are variables in `base.css`.
 - `utils/` — shared utilities.
 
 Auth integrates with an external Users API (`users-api.zt.foreningenbs.no`) via HMAC-authenticated requests for user/group management.

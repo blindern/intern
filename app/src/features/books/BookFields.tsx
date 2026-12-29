@@ -17,11 +17,9 @@ function TextField({
   const id = useId()
   const { register } = useFormContext()
   return (
-    <div className="form-group">
-      <label htmlFor={id} className="col-sm-3 control-label">
-        {label}
-      </label>
-      <div className="col-sm-6">
+    <div className="form-row">
+      <label htmlFor={id}>{label}</label>
+      <div>
         <input
           {...register(name)}
           type="text"
@@ -50,11 +48,9 @@ function TextareaField({
   const id = useId()
   const { register } = useFormContext()
   return (
-    <div className="form-group">
-      <label htmlFor={id} className="col-sm-3 control-label">
-        {label}
-      </label>
-      <div className="col-sm-6">
+    <div className="form-row">
+      <label htmlFor={id}>{label}</label>
+      <div>
         <textarea
           {...register(name)}
           className="form-control"
@@ -79,11 +75,9 @@ function MultiTextField({
   const id = useId()
   const { control } = useFormContext()
   return (
-    <div className="form-group">
-      <label htmlFor={id} className="col-sm-3 control-label">
-        {label}
-      </label>
-      <div className="col-sm-6">
+    <div className="form-row">
+      <label htmlFor={id}>{label}</label>
+      <div>
         <Controller
           name={name}
           control={control}
