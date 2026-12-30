@@ -268,7 +268,7 @@ importers:
         version: 2.31.0
       nodemailer:
         specifier: ^11.0.0
-        version: 11.4.0
+        version: 11.4.1
       pino:
         specifier: ^10.3.1
         version: 10.4.0
@@ -3269,8 +3269,8 @@ packages:
     resolution: {integrity: sha512-d5F42lBs2joQkGNrIMVwWvM9wfSqvU/a3Lg+1GJMbNhflgOE6riYjwjkfCyNzNpvblWPeLIUn5Z78Rx6mAGXBg==}
     engines: {node: '>=18'}
 
-  nodemailer@11.4.0:
-    resolution: {integrity: sha512-QBKGdTjfrPZQaqVYiq8fORsH4/kDb3gSoYtARkD0RPTP51OXm1eZdWW1lBapbTpHWq5vQrrL7vj60O3fYZzUSw==}
+  nodemailer@11.4.1:
+    resolution: {integrity: sha512-Vfj6SpGMgdMBoWm9YD3Z90aNNc8Aln5fUYFeaBebKzcAsgTJ1oBqqW/QqtQOHVbBlyMkl+6W/1ms2B7tz7K+zg==}
     engines: {node: '>=20.0.0'}
 
   object-assign@4.1.1:
@@ -7099,7 +7099,7 @@ snapshots:
 
   node-releases@2.0.69: {}
 
-  nodemailer@11.4.0: {}
+  nodemailer@11.4.1: {}
 
   object-assign@4.1.1: {}
 
