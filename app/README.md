@@ -56,4 +56,5 @@ FBS_TEST_USERNAME=<user> FBS_TEST_PASSWORD=<pass> pnpm test:e2e
 `/intern/api/app/` is used by [the app](https://github.com/blindern/app), which
 has the [contract](https://github.com/blindern/app/blob/main/api/openapi.yaml).
 The app signs in with OpenID Connect at SimpleSAMLphp and sends the access token.
-Members of `beboer` and `admin` get in, checked on every request.
+Everything but `plan` is only for members of `beboer` and `admin`, checked on
+every request.

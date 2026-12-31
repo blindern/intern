@@ -59,6 +59,21 @@ test("an event over several days is on each of them", () => {
   expect(days.filter((d) => d.events.length).length).toBe(13)
 })
 
+test("an event until midnight is not on the next day", () => {
+  const event = (end: string) => ({
+    type: "event",
+    title: "Fest",
+    start: "2027-01-06 18:00:00",
+    end,
+  })
+  const days = (end: string) =>
+    buildPlan(date("2027-01-06"), date("2027-01-07"), [], [event(end)]).map(
+      (d) => d.events.length,
+    )
+  expect(days("2027-01-07 00:00:00")).toEqual([1, 0])
+  expect(days("2027-01-07 00:30:00")).toEqual([1, 1])
+})
+
 test("events are in order, with the times they have", () => {
   const event = (title: string, start: string, end: string) => ({
     type: "event",

@@ -150,7 +150,13 @@ export function buildPlan(
       dishes: hasDinner ? dishes : [],
       text: hasDinner ? text : [...dishes, text].filter(Boolean).join(". "),
       events: events
-        .filter((e) => e.from <= date && e.to >= date)
+        .filter(
+          (e) =>
+            e.from === date ||
+            (e.from < date &&
+              // One that ends at midnight is not on the next day.
+              (e.to > date || (e.to === date && e.endTime !== "00:00"))),
+        )
         .sort((a, b) => (a.time ?? "").localeCompare(b.time ?? "")),
     }
   })
