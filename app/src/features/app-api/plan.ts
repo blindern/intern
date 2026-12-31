@@ -72,6 +72,14 @@ const sunday = [
   meal("packed", "Matpakkestasjon", "17:00", "19:00", "19:30"),
 ]
 
+/** Shown in the app as the regular hours, without the exceptions. */
+export const hours: { days: string; meals: Meal[] }[] = [
+  { days: "Mandag til torsdag", meals: monToThu },
+  { days: "Fredag", meals: friday },
+  { days: "Lørdag", meals: saturday },
+  { days: "Søndag og helligdager", meals: sunday },
+]
+
 // Read out of the menu texts, since there is no place to register these.
 const christmas = { lastBreakfast: "2026-12-21", opens: "2027-01-04" }
 
