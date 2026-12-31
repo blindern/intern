@@ -2,7 +2,12 @@ import { useDebounceCallback } from "@react-hook/debounce"
 import { Link } from "@tanstack/react-router"
 import { ErrorMessages } from "../../components/ErrorMessages.js"
 import { Loading } from "../../components/Loading.js"
-import { type Book, type BookListResponse, useBookList } from "./hooks.js"
+import {
+  type Book,
+  type BookListResponse,
+  type BookSort,
+  useBookList,
+} from "./hooks.js"
 import { Pagination } from "./Pagination.js"
 import { PageTitle } from "../../hooks/useTitle.js"
 import { useState } from "react"
@@ -89,6 +94,7 @@ export function ListBooksPage() {
   const [currentPage, setCurrentPage] = useState(1)
   const [searchFormValue, setSearchFormValue] = useState("")
   const [search, setSearch] = useState("")
+  const [sort, setSort] = useState<BookSort>("created")
 
   const changeSearch = useDebounceCallback((value: string) => {
     setSearch(value)
@@ -98,6 +104,7 @@ export function ListBooksPage() {
   const { isPending, isError, data, error } = useBookList({
     q: search,
     page: currentPage,
+    sort,
   })
 
   const totalPages = data ? Math.ceil(data.total / data.per_page) : 0
@@ -148,9 +155,28 @@ export function ListBooksPage() {
                 setSearchFormValue(ev.target.value)
                 changeSearch(ev.target.value)
               }}
-              placeholder="Søk etter tittel, år, forfatter, isbn eller BS-merkenr"
+              placeholder="Søk etter tittel, år, forfatter, isbn, plassering eller BS-merkenr"
               autoFocus
             />
+          </div>
+          <div className="form-row">
+            <label htmlFor="book-sort">Sorter etter</label>
+            <div>
+              <select
+                id="book-sort"
+                className="form-control"
+                value={sort}
+                onChange={(ev) => {
+                  setSort(ev.target.value as BookSort)
+                  setCurrentPage(1)
+                }}
+              >
+                <option value="created">Sist registrert</option>
+                <option value="updated">Sist endret</option>
+                <option value="title">Tittel</option>
+                <option value="published">Sist utgitt</option>
+              </select>
+            </div>
           </div>
         </form>
 

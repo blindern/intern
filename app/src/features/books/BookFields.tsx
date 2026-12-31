@@ -1,5 +1,6 @@
 import { useId } from "react"
-import { Controller, useFormContext } from "react-hook-form"
+import { Controller, useFormContext, useWatch } from "react-hook-form"
+import { useBookPlaces } from "./hooks.js"
 
 function TextField({
   label,
@@ -7,12 +8,14 @@ function TextField({
   placeholder,
   autoFocus,
   required,
+  suggestions,
 }: {
   label: string
   name: string
   placeholder: string
   autoFocus?: boolean
   required?: boolean
+  suggestions?: string[]
 }) {
   const id = useId()
   const { register } = useFormContext()
@@ -28,7 +31,15 @@ function TextField({
           placeholder={placeholder}
           autoFocus={autoFocus}
           required={required}
+          list={suggestions && `${id}-suggestions`}
         />
+        {suggestions && (
+          <datalist id={`${id}-suggestions`}>
+            {suggestions.map((value) => (
+              <option key={value} value={value} />
+            ))}
+          </datalist>
+        )}
       </div>
     </div>
   )
@@ -98,6 +109,39 @@ function MultiTextField({
   )
 }
 
+function unique(values: (string | null)[]) {
+  return [...new Set(values.filter((value) => !!value))] as string[]
+}
+
+function BibRoomField() {
+  const { data: places = [] } = useBookPlaces()
+  return (
+    <TextField
+      name="bib_room"
+      label="Rom"
+      placeholder="I hvilket rom tilhører boka?"
+      suggestions={unique(places.map((it) => it.room))}
+    />
+  )
+}
+
+function BibSectionField() {
+  const { data: places = [] } = useBookPlaces()
+  const room = useWatch({ name: "bib_room" }) as string | null
+  return (
+    <TextField
+      name="bib_section"
+      label="Seksjon i rommet"
+      placeholder="Hvor i biblioteket boka tilhører"
+      suggestions={unique(
+        places
+          .filter((it) => (it.room ?? "") === (room ?? ""))
+          .map((it) => it.section),
+      )}
+    />
+  )
+}
+
 export const BookFields = {
   TitleField: ({ autoFocus }: { autoFocus?: boolean }) => (
     <TextField
@@ -137,20 +181,8 @@ export const BookFields = {
       rows={rows}
     />
   ),
-  BibRoomField: () => (
-    <TextField
-      name="bib_room"
-      label="Rom"
-      placeholder="I hvilket rom tilhører boka?"
-    />
-  ),
-  BibSectionField: () => (
-    <TextField
-      name="bib_section"
-      label="Seksjon i rommet"
-      placeholder="Hvor i biblioteket boka tilhører"
-    />
-  ),
+  BibRoomField,
+  BibSectionField,
   IsbnField: ({ autoFocus }: { autoFocus?: boolean }) => (
     <TextField
       name="isbn"

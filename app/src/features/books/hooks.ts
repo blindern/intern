@@ -1,7 +1,9 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query"
 import {
   type BookInput,
+  type BookSort,
   getBooks,
+  getBookPlaces,
   getBook,
   createBook,
   updateBook,
@@ -10,7 +12,7 @@ import {
   lookupIsbn,
 } from "./server-fns.js"
 
-export type { BookInput }
+export type { BookInput, BookSort }
 export type Book = NonNullable<Awaited<ReturnType<typeof getBook>>>
 export type BookListResponse = Awaited<ReturnType<typeof getBooks>>
 
@@ -18,11 +20,21 @@ function buildBookKey(id: string) {
   return ["books", "item", id]
 }
 
-export function useBookList(variables?: { q?: string; page?: number }) {
+export function useBookList(variables: {
+  q: string
+  page: number
+  sort: BookSort
+}) {
   return useQuery({
     queryKey: ["books", "list", variables],
-    queryFn: () =>
-      getBooks({ data: { page: variables?.page, q: variables?.q } }),
+    queryFn: () => getBooks({ data: variables }),
+  })
+}
+
+export function useBookPlaces() {
+  return useQuery({
+    queryKey: ["books", "places"],
+    queryFn: () => getBookPlaces(),
   })
 }
 
