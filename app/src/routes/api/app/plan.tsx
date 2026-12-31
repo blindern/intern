@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router"
 import { between } from "drizzle-orm"
 import {
   buildPlan,
+  hours,
   type CalendarEntry,
 } from "../../../features/app-api/plan.js"
 import { respond } from "../../../features/app-api/respond.js"
@@ -45,7 +46,7 @@ export const Route = createFileRoute("/api/app/plan")({
               .where(between(matmeny.day, from.toString(), to.toString())),
             getCalendar(),
           ])
-          return { days: buildPlan(from, to, menu, calendar) }
+          return { days: buildPlan(from, to, menu, calendar), hours }
         }),
     },
   },
