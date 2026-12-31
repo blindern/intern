@@ -40,6 +40,7 @@ pnpm build
 pnpm lint                           # ESLint
 pnpm lint:fix
 pnpm typecheck
+pnpm test                           # Vitest
 ```
 
 ### Calendar API (`calendar-api/`)
