@@ -1,7 +1,7 @@
 import { AppError } from "../../server/errors.js"
 
 import { createServerFn } from "@tanstack/react-start"
-import { type SQL, and, desc, eq, ilike, or, sql } from "drizzle-orm"
+import { type SQL, and, asc, desc, eq, ilike, or, sql } from "drizzle-orm"
 import { db } from "../../server/db.js"
 import { books } from "../../server/schema.js"
 import { generateId } from "../../server/id.js"
@@ -21,9 +21,18 @@ export interface BookInput {
   bib_section?: string | null
 }
 
+const bookOrder = {
+  created: desc(books.createdAt),
+  updated: desc(books.updatedAt),
+  title: sql`${books.title} COLLATE "nb-x-icu"`,
+  published: sql`nullif(${books.pubdate}, '') DESC NULLS LAST`,
+}
+
+export type BookSort = keyof typeof bookOrder
+
 export const getBooks = createServerFn({ method: "GET" })
   .middleware([tracingMiddleware])
-  .validator((input: { page?: number; q?: string }) => input)
+  .validator((input: { page?: number; q?: string; sort?: BookSort }) => input)
   .handler(async ({ data }) => {
     const page = data.page ?? 1
     const limit = 100
@@ -43,6 +52,8 @@ export const getBooks = createServerFn({ method: "GET" })
             ilike(books.pubdate, pattern),
             ilike(books.isbn, pattern),
             ilike(books.bibBarcode, pattern),
+            ilike(books.bibRoom, pattern),
+            ilike(books.bibSection, pattern),
           ),
         )
       }
@@ -55,7 +66,7 @@ export const getBooks = createServerFn({ method: "GET" })
         .select()
         .from(books)
         .where(where)
-        .orderBy(desc(books.createdAt))
+        .orderBy(bookOrder[data.sort ?? "created"], asc(books.id))
         .limit(limit)
         .offset(offset),
       db
@@ -71,6 +82,15 @@ export const getBooks = createServerFn({ method: "GET" })
       total: Number(countResult[0].count),
     }
   })
+
+export const getBookPlaces = createServerFn({ method: "GET" })
+  .middleware([tracingMiddleware])
+  .handler(async () =>
+    db
+      .selectDistinct({ room: books.bibRoom, section: books.bibSection })
+      .from(books)
+      .orderBy(books.bibRoom, books.bibSection),
+  )
 
 export const getBook = createServerFn({ method: "GET" })
   .middleware([tracingMiddleware])
