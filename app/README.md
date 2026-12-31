@@ -39,6 +39,7 @@ pnpm start        # Start production server (after build)
 pnpm lint         # ESLint
 pnpm lint:fix     # ESLint with auto-fix
 pnpm typecheck    # TypeScript type checking
+pnpm test         # Unit tests (Vitest)
 pnpm test:e2e     # Playwright e2e tests (against production by default)
 ```
 
@@ -49,3 +50,10 @@ Tests run against `https://foreningenbs.no` by default. Override with `BASE_URL`
 ```bash
 FBS_TEST_USERNAME=<user> FBS_TEST_PASSWORD=<pass> pnpm test:e2e
 ```
+
+## API for the mobile app
+
+`/intern/api/app/` is used by [the app](https://github.com/blindern/app), which
+has the [contract](https://github.com/blindern/app/blob/main/api/openapi.yaml).
+The app signs in with OpenID Connect at SimpleSAMLphp and sends the access token.
+Members of `beboer` and `admin` get in, checked on every request.

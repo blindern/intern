@@ -31,6 +31,9 @@ import { Route as PrinterStatistikkRouteImport } from './routes/printer/statisti
 import { Route as UserNameRouteImport } from './routes/user/$name'
 import { Route as UsersIndexRouteImport } from './routes/users/index'
 import { Route as UsersRegistrationsRouteImport } from './routes/users/registrations'
+import { Route as ApiAppMeRouteImport } from './routes/api/app/me'
+import { Route as ApiAppPlanRouteImport } from './routes/api/app/plan'
+import { Route as ApiAppResidentsRouteImport } from './routes/api/app/residents'
 import { Route as ApiGoogleappsAccountsRouteImport } from './routes/api/googleapps/accounts'
 import { Route as ApiMatmenyDataRouteImport } from './routes/api/matmeny/data'
 import { Route as ApiMatmenyPlainRouteImport } from './routes/api/matmeny/plain'
@@ -153,6 +156,21 @@ const UsersRegistrationsRoute = UsersRegistrationsRouteImport.update({
   path: '/users/registrations',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiAppMeRoute = ApiAppMeRouteImport.update({
+  id: '/api/app/me',
+  path: '/api/app/me',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiAppPlanRoute = ApiAppPlanRouteImport.update({
+  id: '/api/app/plan',
+  path: '/api/app/plan',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiAppResidentsRoute = ApiAppResidentsRouteImport.update({
+  id: '/api/app/residents',
+  path: '/api/app/residents',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiGoogleappsAccountsRoute = ApiGoogleappsAccountsRouteImport.update({
   id: '/api/googleapps/accounts',
   path: '/api/googleapps/accounts',
@@ -232,6 +250,9 @@ export interface FileRoutesByFullPath {
   '/books/': typeof BooksIndexRoute
   '/bukker/': typeof BukkerIndexRoute
   '/users/': typeof UsersIndexRoute
+  '/api/app/me': typeof ApiAppMeRoute
+  '/api/app/plan': typeof ApiAppPlanRoute
+  '/api/app/residents': typeof ApiAppResidentsRoute
   '/api/googleapps/accounts': typeof ApiGoogleappsAccountsRoute
   '/api/matmeny/data': typeof ApiMatmenyDataRoute
   '/api/matmeny/plain': typeof ApiMatmenyPlainRoute
@@ -267,6 +288,9 @@ export interface FileRoutesByTo {
   '/books': typeof BooksIndexRoute
   '/bukker': typeof BukkerIndexRoute
   '/users': typeof UsersIndexRoute
+  '/api/app/me': typeof ApiAppMeRoute
+  '/api/app/plan': typeof ApiAppPlanRoute
+  '/api/app/residents': typeof ApiAppResidentsRoute
   '/api/googleapps/accounts': typeof ApiGoogleappsAccountsRoute
   '/api/matmeny/data': typeof ApiMatmenyDataRoute
   '/api/matmeny/plain': typeof ApiMatmenyPlainRoute
@@ -303,6 +327,9 @@ export interface FileRoutesById {
   '/books/': typeof BooksIndexRoute
   '/bukker/': typeof BukkerIndexRoute
   '/users/': typeof UsersIndexRoute
+  '/api/app/me': typeof ApiAppMeRoute
+  '/api/app/plan': typeof ApiAppPlanRoute
+  '/api/app/residents': typeof ApiAppResidentsRoute
   '/api/googleapps/accounts': typeof ApiGoogleappsAccountsRoute
   '/api/matmeny/data': typeof ApiMatmenyDataRoute
   '/api/matmeny/plain': typeof ApiMatmenyPlainRoute
@@ -340,6 +367,9 @@ export interface FileRouteTypes {
     | '/books/'
     | '/bukker/'
     | '/users/'
+    | '/api/app/me'
+    | '/api/app/plan'
+    | '/api/app/residents'
     | '/api/googleapps/accounts'
     | '/api/matmeny/data'
     | '/api/matmeny/plain'
@@ -375,6 +405,9 @@ export interface FileRouteTypes {
     | '/books'
     | '/bukker'
     | '/users'
+    | '/api/app/me'
+    | '/api/app/plan'
+    | '/api/app/residents'
     | '/api/googleapps/accounts'
     | '/api/matmeny/data'
     | '/api/matmeny/plain'
@@ -410,6 +443,9 @@ export interface FileRouteTypes {
     | '/books/'
     | '/bukker/'
     | '/users/'
+    | '/api/app/me'
+    | '/api/app/plan'
+    | '/api/app/residents'
     | '/api/googleapps/accounts'
     | '/api/matmeny/data'
     | '/api/matmeny/plain'
@@ -446,6 +482,9 @@ export interface RootRouteChildren {
   BooksIndexRoute: typeof BooksIndexRoute
   BukkerIndexRoute: typeof BukkerIndexRoute
   UsersIndexRoute: typeof UsersIndexRoute
+  ApiAppMeRoute: typeof ApiAppMeRoute
+  ApiAppPlanRoute: typeof ApiAppPlanRoute
+  ApiAppResidentsRoute: typeof ApiAppResidentsRoute
   ApiGoogleappsAccountsRoute: typeof ApiGoogleappsAccountsRoute
   ApiMatmenyDataRoute: typeof ApiMatmenyDataRoute
   ApiMatmenyPlainRoute: typeof ApiMatmenyPlainRoute
@@ -615,6 +654,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof UsersRegistrationsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/app/me': {
+      id: '/api/app/me'
+      path: '/api/app/me'
+      fullPath: '/api/app/me'
+      preLoaderRoute: typeof ApiAppMeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/app/plan': {
+      id: '/api/app/plan'
+      path: '/api/app/plan'
+      fullPath: '/api/app/plan'
+      preLoaderRoute: typeof ApiAppPlanRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/app/residents': {
+      id: '/api/app/residents'
+      path: '/api/app/residents'
+      fullPath: '/api/app/residents'
+      preLoaderRoute: typeof ApiAppResidentsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/googleapps/accounts': {
       id: '/api/googleapps/accounts'
       path: '/api/googleapps/accounts'
@@ -718,6 +778,9 @@ const rootRouteChildren: RootRouteChildren = {
   BooksIndexRoute: BooksIndexRoute,
   BukkerIndexRoute: BukkerIndexRoute,
   UsersIndexRoute: UsersIndexRoute,
+  ApiAppMeRoute: ApiAppMeRoute,
+  ApiAppPlanRoute: ApiAppPlanRoute,
+  ApiAppResidentsRoute: ApiAppResidentsRoute,
   ApiGoogleappsAccountsRoute: ApiGoogleappsAccountsRoute,
   ApiMatmenyDataRoute: ApiMatmenyDataRoute,
   ApiMatmenyPlainRoute: ApiMatmenyPlainRoute,
