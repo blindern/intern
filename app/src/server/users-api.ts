@@ -87,6 +87,7 @@ interface RawGroupDetail extends RawGroupBase {
   members: { users: string[]; groups: string[] }
   members_relation: Record<string, string[]>
   owners: { users: string[]; groups: string[] }
+  owns: string[]
   members_data: Record<string, RawUser>
 }
 
@@ -142,6 +143,7 @@ export interface UsersApiGroupDetail extends UsersApiGroup {
   members_relation: Record<string, string[]>
   members_real: { users: string[]; groups: string[] }
   owners: { users: string[]; groups: string[] }
+  owns: string[]
 }
 
 /**
@@ -163,6 +165,7 @@ function normalizeGroup(raw: RawGroupDetail): UsersApiGroupDetail {
     members_relation: raw.members_relation,
     members_real: raw.members,
     owners: raw.owners,
+    owns: raw.owns,
   }
 }
 
