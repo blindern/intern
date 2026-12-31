@@ -396,6 +396,19 @@ export function GroupPage({ name }: { name: string }) {
           }
         />
       )}
+
+      {group.owns.length > 0 && (
+        <>
+          <h2>Administrator for</h2>
+          <ul>
+            {group.owns.map((groupName) => (
+              <li key={groupName}>
+                <GroupLink groupName={groupName} />
+              </li>
+            ))}
+          </ul>
+        </>
+      )}
     </>
   )
 }
