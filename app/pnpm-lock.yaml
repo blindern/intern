@@ -223,7 +223,7 @@ importers:
         version: 2.0.1(react-dom@19.3.1(react@19.3.1))(react-hook-form@7.94.0(@types/react@19.3.4)(react@19.3.1))(react@19.3.1)
       '@node-saml/node-saml':
         specifier: ^5.0.1
-        version: 5.2.0
+        version: 5.3.0
       '@opentelemetry/api':
         specifier: ^1.9.0
         version: 1.10.0
@@ -1072,8 +1072,8 @@ packages:
     peerDependencies:
       solid-js: ^1.9.8
 
-  '@node-saml/node-saml@5.2.0':
-    resolution: {integrity: sha512-bWjGrSZmenN+SiFcDxQ7Di2C108nK2jofJ0NT56C/NC/ELmjZS+6QOpf6YByM6f+eLTgfisrYVdwsNRV+XZsxg==}
+  '@node-saml/node-saml@5.3.0':
+    resolution: {integrity: sha512-dy1NjpJiN8CH2vUZmp94erTYLDROp7rU/uX4ElG/Zup6Eg7apTBJk9RJeFvABgwA/CM86uaCEYaF1tHQo3zoQA==}
     engines: {node: '>= 18'}
 
   '@oozcitak/dom@3.0.1':
@@ -4624,7 +4624,7 @@ snapshots:
       '@solid-primitives/utils': 6.4.3(solid-js@1.9.21)
       solid-js: 1.9.21
 
-  '@node-saml/node-saml@5.2.0':
+  '@node-saml/node-saml@5.3.0':
     dependencies:
       '@types/qs': 6.15.1
       '@types/xml-encryption': 1.2.4
