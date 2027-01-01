@@ -43,6 +43,11 @@
   }
 }
 
+.index-box-stack {
+  display: grid;
+  gap: 10px;
+}
+
 .index-links {
   display: flow-root;
 

@@ -8,6 +8,8 @@ import {
   jsonb,
   timestamp,
   uniqueIndex,
+  primaryKey,
+  smallint,
 } from "drizzle-orm/pg-core"
 
 export const books = pgTable("books", {
@@ -172,3 +174,69 @@ export const passwordResetTokens = pgTable("password_reset_tokens", {
     .notNull()
     .defaultNow(),
 })
+
+const laundryMachineHour = {
+  room: varchar("room").notNull(),
+  day: date("day").notNull(),
+  hour: smallint("hour").notNull(),
+  machine: smallint("machine").notNull(),
+}
+
+export const laundryBookings = pgTable(
+  "laundry_bookings",
+  {
+    ...laundryMachineHour,
+    username: varchar("username").notNull(),
+  },
+  (table) => [
+    primaryKey({
+      columns: [table.day, table.hour, table.room, table.machine],
+    }),
+  ],
+)
+
+/** Bookings that are over, without who had them. */
+export const laundryStatistics = pgTable(
+  "laundry_statistics",
+  {
+    ...laundryMachineHour,
+    /** 1, 2, 3 within the hour, to tell one person from several. */
+    person: smallint("person").notNull(),
+  },
+  (table) => [
+    primaryKey({
+      columns: [table.day, table.hour, table.room, table.machine],
+    }),
+  ],
+)
+
+export const laundryChanges = pgTable("laundry_changes", {
+  id: varchar("id", { length: 24 }).primaryKey(),
+  ...laundryMachineHour,
+  username: varchar("username").notNull(),
+  action: varchar("action").$type<"added" | "removed">().notNull(),
+  changedBy: varchar("changed_by").notNull(),
+  changedAt: timestamp("changed_at", { withTimezone: true, precision: 3 })
+    .notNull()
+    .defaultNow(),
+})
+
+export const laundryFaults = pgTable(
+  "laundry_faults",
+  {
+    id: varchar("id", { length: 24 }).primaryKey(),
+    room: varchar("room").notNull(),
+    kind: varchar("kind").$type<"washer" | "dryer">().notNull(),
+    machine: smallint("machine").notNull(),
+    note: text("note").notNull(),
+    startedAt: timestamp("started_at", { withTimezone: true, precision: 3 })
+      .notNull()
+      .defaultNow(),
+    fixedAt: timestamp("fixed_at", { withTimezone: true, precision: 3 }),
+  },
+  (table) => [
+    uniqueIndex("laundry_faults_open_unique")
+      .on(table.room, table.kind, table.machine)
+      .where(sql`fixed_at IS NULL`),
+  ],
+)

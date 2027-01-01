@@ -17,6 +17,7 @@ import { Route as GroupsRouteImport } from './routes/groups'
 import { Route as MatmenyRouteImport } from './routes/matmeny'
 import { Route as RegisterRouteImport } from './routes/register'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
+import { Route as VaskeriRouteImport } from './routes/vaskeri'
 import { Route as ApiMatmenyIcsRouteImport } from './routes/api/matmeny-ics'
 import { Route as ArrplanIndexRouteImport } from './routes/arrplan/index'
 import { Route as ArrplanSemesterRouteImport } from './routes/arrplan/$semester'
@@ -45,6 +46,9 @@ import { Route as ApiSaml2SlsRouteImport } from './routes/api/saml2/sls'
 import { Route as BooksIdIndexRouteImport } from './routes/books/$id/index'
 import { Route as BooksIdEditRouteImport } from './routes/books/$id/edit'
 import { Route as DugnadenOldListRouteImport } from './routes/dugnaden/old/list'
+import { Route as ApiAppLaundryMineRouteImport } from './routes/api/app/laundry/mine'
+import { Route as ApiAppLaundryRoomsRouteImport } from './routes/api/app/laundry/rooms'
+import { Route as ApiAppLaundryRoomStartBookingRouteImport } from './routes/api/app/laundry/$room/$start/booking'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -84,6 +88,11 @@ const RegisterRoute = RegisterRouteImport.update({
 const ResetPasswordRoute = ResetPasswordRouteImport.update({
   id: '/reset-password',
   path: '/reset-password',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const VaskeriRoute = VaskeriRouteImport.update({
+  id: '/vaskeri',
+  path: '/vaskeri',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiMatmenyIcsRoute = ApiMatmenyIcsRouteImport.update({
@@ -226,6 +235,22 @@ const DugnadenOldListRoute = DugnadenOldListRouteImport.update({
   path: '/dugnaden/old/list',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiAppLaundryMineRoute = ApiAppLaundryMineRouteImport.update({
+  id: '/api/app/laundry/mine',
+  path: '/api/app/laundry/mine',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiAppLaundryRoomsRoute = ApiAppLaundryRoomsRouteImport.update({
+  id: '/api/app/laundry/rooms',
+  path: '/api/app/laundry/rooms',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiAppLaundryRoomStartBookingRoute =
+  ApiAppLaundryRoomStartBookingRouteImport.update({
+    id: '/api/app/laundry/$room/$start/booking',
+    path: '/api/app/laundry/$room/$start/booking',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -236,6 +261,7 @@ export interface FileRoutesByFullPath {
   '/matmeny': typeof MatmenyRoute
   '/register': typeof RegisterRoute
   '/reset-password': typeof ResetPasswordRoute
+  '/vaskeri': typeof VaskeriRoute
   '/api/matmeny-ics': typeof ApiMatmenyIcsRoute
   '/arrplan/$semester': typeof ArrplanSemesterRoute
   '/books/register': typeof BooksRegisterRoute
@@ -264,6 +290,9 @@ export interface FileRoutesByFullPath {
   '/books/$id/edit': typeof BooksIdEditRoute
   '/dugnaden/old/list': typeof DugnadenOldListRoute
   '/books/$id/': typeof BooksIdIndexRoute
+  '/api/app/laundry/mine': typeof ApiAppLaundryMineRoute
+  '/api/app/laundry/rooms': typeof ApiAppLaundryRoomsRoute
+  '/api/app/laundry/$room/$start/booking': typeof ApiAppLaundryRoomStartBookingRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -274,6 +303,7 @@ export interface FileRoutesByTo {
   '/matmeny': typeof MatmenyRoute
   '/register': typeof RegisterRoute
   '/reset-password': typeof ResetPasswordRoute
+  '/vaskeri': typeof VaskeriRoute
   '/api/matmeny-ics': typeof ApiMatmenyIcsRoute
   '/arrplan/$semester': typeof ArrplanSemesterRoute
   '/books/register': typeof BooksRegisterRoute
@@ -302,6 +332,9 @@ export interface FileRoutesByTo {
   '/books/$id/edit': typeof BooksIdEditRoute
   '/dugnaden/old/list': typeof DugnadenOldListRoute
   '/books/$id': typeof BooksIdIndexRoute
+  '/api/app/laundry/mine': typeof ApiAppLaundryMineRoute
+  '/api/app/laundry/rooms': typeof ApiAppLaundryRoomsRoute
+  '/api/app/laundry/$room/$start/booking': typeof ApiAppLaundryRoomStartBookingRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -313,6 +346,7 @@ export interface FileRoutesById {
   '/matmeny': typeof MatmenyRoute
   '/register': typeof RegisterRoute
   '/reset-password': typeof ResetPasswordRoute
+  '/vaskeri': typeof VaskeriRoute
   '/api/matmeny-ics': typeof ApiMatmenyIcsRoute
   '/arrplan/$semester': typeof ArrplanSemesterRoute
   '/books/register': typeof BooksRegisterRoute
@@ -341,6 +375,9 @@ export interface FileRoutesById {
   '/books/$id/edit': typeof BooksIdEditRoute
   '/dugnaden/old/list': typeof DugnadenOldListRoute
   '/books/$id/': typeof BooksIdIndexRoute
+  '/api/app/laundry/mine': typeof ApiAppLaundryMineRoute
+  '/api/app/laundry/rooms': typeof ApiAppLaundryRoomsRoute
+  '/api/app/laundry/$room/$start/booking': typeof ApiAppLaundryRoomStartBookingRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -353,6 +390,7 @@ export interface FileRouteTypes {
     | '/matmeny'
     | '/register'
     | '/reset-password'
+    | '/vaskeri'
     | '/api/matmeny-ics'
     | '/arrplan/$semester'
     | '/books/register'
@@ -381,6 +419,9 @@ export interface FileRouteTypes {
     | '/books/$id/edit'
     | '/dugnaden/old/list'
     | '/books/$id/'
+    | '/api/app/laundry/mine'
+    | '/api/app/laundry/rooms'
+    | '/api/app/laundry/$room/$start/booking'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -391,6 +432,7 @@ export interface FileRouteTypes {
     | '/matmeny'
     | '/register'
     | '/reset-password'
+    | '/vaskeri'
     | '/api/matmeny-ics'
     | '/arrplan/$semester'
     | '/books/register'
@@ -419,6 +461,9 @@ export interface FileRouteTypes {
     | '/books/$id/edit'
     | '/dugnaden/old/list'
     | '/books/$id'
+    | '/api/app/laundry/mine'
+    | '/api/app/laundry/rooms'
+    | '/api/app/laundry/$room/$start/booking'
   id:
     | '__root__'
     | '/'
@@ -429,6 +474,7 @@ export interface FileRouteTypes {
     | '/matmeny'
     | '/register'
     | '/reset-password'
+    | '/vaskeri'
     | '/api/matmeny-ics'
     | '/arrplan/$semester'
     | '/books/register'
@@ -457,6 +503,9 @@ export interface FileRouteTypes {
     | '/books/$id/edit'
     | '/dugnaden/old/list'
     | '/books/$id/'
+    | '/api/app/laundry/mine'
+    | '/api/app/laundry/rooms'
+    | '/api/app/laundry/$room/$start/booking'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -468,6 +517,7 @@ export interface RootRouteChildren {
   MatmenyRoute: typeof MatmenyRoute
   RegisterRoute: typeof RegisterRoute
   ResetPasswordRoute: typeof ResetPasswordRoute
+  VaskeriRoute: typeof VaskeriRoute
   ApiMatmenyIcsRoute: typeof ApiMatmenyIcsRoute
   ArrplanSemesterRoute: typeof ArrplanSemesterRoute
   BooksRegisterRoute: typeof BooksRegisterRoute
@@ -496,6 +546,9 @@ export interface RootRouteChildren {
   BooksIdEditRoute: typeof BooksIdEditRoute
   DugnadenOldListRoute: typeof DugnadenOldListRoute
   BooksIdIndexRoute: typeof BooksIdIndexRoute
+  ApiAppLaundryMineRoute: typeof ApiAppLaundryMineRoute
+  ApiAppLaundryRoomsRoute: typeof ApiAppLaundryRoomsRoute
+  ApiAppLaundryRoomStartBookingRoute: typeof ApiAppLaundryRoomStartBookingRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -554,6 +607,13 @@ declare module '@tanstack/react-router' {
       path: '/reset-password'
       fullPath: '/reset-password'
       preLoaderRoute: typeof ResetPasswordRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/vaskeri': {
+      id: '/vaskeri'
+      path: '/vaskeri'
+      fullPath: '/vaskeri'
+      preLoaderRoute: typeof VaskeriRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/matmeny-ics': {
@@ -752,6 +812,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DugnadenOldListRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/app/laundry/mine': {
+      id: '/api/app/laundry/mine'
+      path: '/api/app/laundry/mine'
+      fullPath: '/api/app/laundry/mine'
+      preLoaderRoute: typeof ApiAppLaundryMineRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/app/laundry/rooms': {
+      id: '/api/app/laundry/rooms'
+      path: '/api/app/laundry/rooms'
+      fullPath: '/api/app/laundry/rooms'
+      preLoaderRoute: typeof ApiAppLaundryRoomsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/app/laundry/$room/$start/booking': {
+      id: '/api/app/laundry/$room/$start/booking'
+      path: '/api/app/laundry/$room/$start/booking'
+      fullPath: '/api/app/laundry/$room/$start/booking'
+      preLoaderRoute: typeof ApiAppLaundryRoomStartBookingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -764,6 +845,7 @@ const rootRouteChildren: RootRouteChildren = {
   MatmenyRoute: MatmenyRoute,
   RegisterRoute: RegisterRoute,
   ResetPasswordRoute: ResetPasswordRoute,
+  VaskeriRoute: VaskeriRoute,
   ApiMatmenyIcsRoute: ApiMatmenyIcsRoute,
   ArrplanSemesterRoute: ArrplanSemesterRoute,
   BooksRegisterRoute: BooksRegisterRoute,
@@ -792,6 +874,9 @@ const rootRouteChildren: RootRouteChildren = {
   BooksIdEditRoute: BooksIdEditRoute,
   DugnadenOldListRoute: DugnadenOldListRoute,
   BooksIdIndexRoute: BooksIdIndexRoute,
+  ApiAppLaundryMineRoute: ApiAppLaundryMineRoute,
+  ApiAppLaundryRoomsRoute: ApiAppLaundryRoomsRoute,
+  ApiAppLaundryRoomStartBookingRoute: ApiAppLaundryRoomStartBookingRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

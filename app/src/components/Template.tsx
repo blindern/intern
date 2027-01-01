@@ -102,6 +102,7 @@ export function Template({ children }: { children: ReactNode }) {
               <ul>
                 <MenuLink to="/arrplan">Arrangementplan</MenuLink>
                 <MenuLink to="/books">Biblioteket</MenuLink>
+                <MenuLink to="/vaskeri">Vaskeri</MenuLink>
                 <Dropdown label="Brukere og grupper">
                   <MenuLink to="/users">Brukerliste</MenuLink>
                   <MenuLink to="/groups">Gruppeliste</MenuLink>

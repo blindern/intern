@@ -1,0 +1,246 @@
+.laundry {
+  --mine: #b31f2b;
+  --taken: #e4e4e4;
+
+  margin-bottom: 30px;
+
+  button {
+    font: inherit;
+  }
+}
+
+.laundry-days {
+  display: grid;
+  grid-auto-columns: 1fr;
+  grid-auto-flow: column;
+  gap: 2px;
+  max-width: 600px;
+  margin-bottom: 15px;
+
+  button {
+    padding: 4px 0;
+    line-height: 1.3;
+    color: inherit;
+    cursor: pointer;
+    background: none;
+    border: 0;
+    border-radius: 4px;
+
+    &:hover {
+      background-color: var(--border-light);
+    }
+  }
+
+  small {
+    display: block;
+    color: var(--text-muted);
+  }
+
+  .past:not(.active) {
+    opacity: 0.6;
+  }
+
+  .active,
+  .active:hover {
+    color: #fff;
+    background-color: var(--text);
+
+    small {
+      color: inherit;
+    }
+  }
+}
+
+.laundry-rooms {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 30px;
+
+  h3 {
+    margin: 0 0 10px;
+    font-size: 18px;
+  }
+}
+
+.laundry-tabs {
+  display: none;
+}
+
+@media (max-width: 767px) {
+  .laundry-tabs {
+    display: flex;
+  }
+
+  .laundry-rooms {
+    grid-template-columns: 1fr;
+
+    .other-room,
+    h3 {
+      display: none;
+    }
+  }
+}
+
+.laundry-grid {
+  display: grid;
+  grid-template-columns: 48px repeat(5, minmax(0, 1fr));
+  gap: 2px;
+}
+
+.laundry-machine {
+  padding: 2px 0;
+  color: var(--text-muted);
+  text-align: center;
+  background: none;
+  border: 0;
+  border-radius: 4px;
+
+  &.broken {
+    color: var(--danger-text);
+    text-decoration: line-through;
+  }
+}
+
+button.laundry-machine {
+  color: var(--link);
+  cursor: pointer;
+
+  &:hover {
+    background-color: var(--border-light);
+  }
+
+  &.broken {
+    color: var(--danger-text);
+  }
+}
+
+.laundry-hour {
+  padding: 0;
+  font-variant-numeric: tabular-nums;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  background: none;
+  border: 0;
+}
+
+.laundry-cell {
+  height: 32px;
+  padding: 0 4px;
+  overflow: hidden;
+  color: inherit;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  cursor: pointer;
+  background: #fff;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+
+  &:hover:enabled {
+    border-color: var(--mine);
+  }
+
+  &.closed {
+    opacity: 0.5;
+  }
+
+  &.taken {
+    background-color: var(--taken);
+    border-color: transparent;
+  }
+
+  &.picked {
+    border: 2px solid var(--mine);
+  }
+
+  &.mine {
+    font-weight: 700;
+    color: #fff;
+    background-color: var(--mine);
+    border-color: transparent;
+  }
+
+  &.broken {
+    cursor: not-allowed;
+    background: repeating-linear-gradient(
+      135deg,
+      #fff 0 4px,
+      var(--border-light) 4px 8px
+    );
+    border-color: var(--border-light);
+  }
+}
+
+.laundry-hour.closed {
+  opacity: 0.5;
+}
+
+.laundry-dryers {
+  margin: 10px 0 0;
+
+  .laundry-machine {
+    min-width: 30px;
+  }
+}
+
+.laundry-fault {
+  margin: 10px 0 0;
+  color: var(--danger-text);
+}
+
+.laundry-panel {
+  grid-column: 1 / -1;
+  padding: 12px 15px;
+  margin: 4px 0 10px;
+  background-color: #fafafa;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+
+  h4 {
+    margin: 0 0 10px;
+    font-size: 16px;
+  }
+
+  p {
+    margin: 10px 0 0;
+  }
+
+  label {
+    margin-right: 8px;
+  }
+
+  .form-control {
+    display: inline-block;
+    width: auto;
+    max-width: 100%;
+  }
+}
+
+.laundry-close {
+  float: right;
+}
+
+.laundry-person {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px 15px;
+  align-items: center;
+  margin-bottom: 5px;
+}
+
+.laundry-person-actions,
+.laundry-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.laundry-changes {
+  padding: 8px 0 0;
+  margin: 12px 0 0;
+  font-size: 12px;
+  color: var(--text-muted);
+  list-style: none;
+  border-top: 1px solid var(--border-light);
+}

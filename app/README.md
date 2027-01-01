@@ -39,7 +39,7 @@ pnpm start        # Start production server (after build)
 pnpm lint         # ESLint
 pnpm lint:fix     # ESLint with auto-fix
 pnpm typecheck    # TypeScript type checking
-pnpm test         # Unit tests (Vitest)
+pnpm test         # Unit tests (Vitest). Set TEST_DATABASE_URL to include those that need an empty database
 pnpm test:e2e     # Playwright e2e tests (against production by default)
 ```
 

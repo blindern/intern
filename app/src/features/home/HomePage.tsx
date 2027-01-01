@@ -4,6 +4,7 @@ import { LoginLink } from "../../components/LoginLink.js"
 import { UserLink } from "../../components/UserLink.js"
 import { useAuthInfo } from "../auth/hooks.js"
 import { ArrplanHomeBox } from "../arrplan/ArrplanHomeBox.js"
+import { LaundryHomeBox } from "../laundry/LaundryHomeBox.js"
 import { MatmenyHomeBox } from "../matmeny/MatmenyHomeBox.js"
 
 export function HomePage() {
@@ -31,7 +32,10 @@ export function HomePage() {
 
       <div className="index-boxes">
         <ArrplanHomeBox />
-        <MatmenyHomeBox />
+        <div className="index-box-stack">
+          <MatmenyHomeBox />
+          {authInfo.data.isLoggedIn && <LaundryHomeBox />}
+        </div>
         <div className="index-box">
           <h4>Måltider</h4>
           <p>
