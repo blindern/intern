@@ -1,11 +1,11 @@
 import type { UsersApiUser } from "../../server/users-api.js"
 import { groupBy } from "../../utils/groupBy.js"
 import {
+  changeBooking,
   getBookings,
   getFaults,
   getOwnBookings,
   osloNow,
-  setBooking,
 } from "../laundry/bookings.js"
 import {
   hourOf,
@@ -84,9 +84,11 @@ export async function bookLaundry(
   if (!day || !Array.isArray(machines)) {
     throw new LaundryError("invalid", "Ugyldig bestilling.")
   }
-  await setBooking(readSlot(room, day, Number(hour)), user.username, machines, {
-    username: user.username,
-    isAdmin: false,
-  })
+  await changeBooking(
+    readSlot(room, day, Number(hour)),
+    user.username,
+    () => machines,
+    { username: user.username, isAdmin: false },
+  )
   return ownLaundry(user)
 }

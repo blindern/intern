@@ -31,7 +31,13 @@ describe.skipIf(!url)("bookings", () => {
   )
 
   const book = (slot: typeof nord, username: string, machines: number[]) =>
-    laundry.setBooking(slot, username, machines, resident(username), now)
+    laundry.changeBooking(
+      slot,
+      username,
+      () => machines,
+      resident(username),
+      now,
+    )
   const machinesOf = async (username: string, slot = nord) =>
     (await laundry.getBookings(now))
       .filter((b) => b.username === username && b.room === slot.room)
@@ -92,7 +98,7 @@ describe.skipIf(!url)("bookings", () => {
     await book(nord, "ola", [1, 2, 3])
     await expect(book(vest, "ola", [1, 2, 3])).rejects.toEqual(code("too_many"))
     await book(vest, "ola", [1, 2])
-    await laundry.setBooking(vest, "ola", [1, 2, 3], kari, now)
+    await laundry.changeBooking(vest, "ola", () => [1, 2, 3], kari, now)
     expect(await machinesOf("ola", vest)).toEqual([1, 2, 3])
   })
 
@@ -124,11 +130,28 @@ describe.skipIf(!url)("bookings", () => {
     expect(await changes()).toContain("kari added per 1")
   })
 
-  test("an admin adds machines without removing any", async () => {
+  test("an admin adds and removes single machines", async () => {
+    const change = (add: number[], remove: number[] | "all") =>
+      laundry.changeBooking(
+        nord,
+        "ola",
+        laundry.addAndRemove(add, remove),
+        kari,
+        now,
+      )
     await book(nord, "ola", [1, 2])
-    await laundry.setBooking(nord, "ola", [3], kari, now)
+    await book(nord, "per", [5])
+    await change([2, 3], [])
     expect(await machinesOf("ola")).toEqual([1, 2, 3])
-    await laundry.setBooking(nord, "ola", [], kari, now)
+    await change([], [2, 5])
+    expect(await machinesOf("ola")).toEqual([1, 3])
+    expect(await machinesOf("per")).toEqual([5])
+    expect((await changes()).filter((c) => c.includes("removed"))).toEqual([
+      "kari removed ola 2",
+    ])
+    await change([3, 4], "all")
+    expect(await machinesOf("ola")).toEqual([3, 4])
+    await change([], "all")
     expect(await machinesOf("ola")).toEqual([])
   })
 

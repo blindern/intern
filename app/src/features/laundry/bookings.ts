@@ -143,20 +143,24 @@ const lockHour = (tx: Transaction, { day, hour }: Slot) =>
     sql`SELECT pg_advisory_xact_lock(hashtext(${`laundry ${day} ${hour}`}))`,
   )
 
-/**
- * Sets which machines you have in an hour, so that a repeated request is harmless.
- * For others, machines are only added, or all removed, as they may have changed their own booking meanwhile.
- */
-export async function setBooking(
+/** Leaves the other machines alone, as they may have changed since the page was loaded. */
+export const addAndRemove =
+  (add: number[], remove: number[] | "all") => (before: number[]) => [
+    ...(remove === "all"
+      ? []
+      : before.filter((m) => !add.includes(m) && !remove.includes(m))),
+    ...add,
+  ]
+
+/** `change` gets the machines they have in the hour, and returns the ones to have instead. */
+export async function changeBooking(
   slot: Slot,
   username: string,
-  machines: number[],
+  change: (before: number[]) => number[],
   by: Actor,
   now = osloNow(),
 ) {
   checkTime(slot, by.isAdmin, now)
-  checkMachines("washer", slot.room, machines)
-
   await db.transaction(async (tx) => {
     await lockHour(tx, slot)
     const own = await tx
@@ -170,8 +174,8 @@ export async function setBooking(
         ),
       )
     const before = own.filter((b) => b.room === slot.room).map((b) => b.machine)
-    const isAdding = username !== by.username && machines.length > 0
-    const kept = isAdding ? [...before, ...machines] : machines
+    const machines = change(before)
+    checkMachines("washer", slot.room, machines)
     const wanted = machines.filter((m) => !before.includes(m))
 
     if (wanted.length > 0) {
@@ -210,7 +214,7 @@ export async function setBooking(
         and(
           atSlot(laundryBookings, slot),
           eq(laundryBookings.username, username),
-          notInArray(laundryBookings.machine, kept),
+          notInArray(laundryBookings.machine, machines),
         ),
       )
       .returning({ machine: laundryBookings.machine })

@@ -4,6 +4,8 @@ import { AppError } from "../../server/errors.js"
 import { usersApi, type UsersApiUser } from "../../server/users-api.js"
 import { hasLaundryAccess, isLaundryAdmin } from "./access.js"
 import {
+  addAndRemove,
+  changeBooking,
   fixFault,
   getBookings,
   getChanges,
@@ -12,7 +14,6 @@ import {
   moveBooking,
   osloNow,
   reportFault,
-  setBooking,
 } from "./bookings.js"
 import {
   LaundryError,
@@ -108,16 +109,24 @@ async function checkPerson(username: string) {
 
 export const changeLaundryBooking = createServerFn({ method: "POST" })
   .middleware([laundryMiddleware])
-  .validator((input: { slot: Slot; username: string; machines: number[] }) => ({
-    ...input,
-    slot: readSlot(input.slot.room, input.slot.day, input.slot.hour),
-  }))
+  .validator(
+    (input: {
+      slot: Slot
+      username: string
+      add: number[]
+      remove: number[] | "all"
+    }) => ({
+      ...input,
+      slot: readSlot(input.slot.room, input.slot.day, input.slot.hour),
+    }),
+  )
   .handler(async ({ data, context: { actor } }) => {
     if (data.username !== actor.username) {
       if (!actor.isAdmin) throw new AppError("Forbidden")
-      if (data.machines.length > 0) await checkPerson(data.username)
+      if (data.add.length > 0) await checkPerson(data.username)
     }
-    await setBooking(data.slot, data.username, data.machines, actor)
+    const change = addAndRemove(data.add, data.remove)
+    await changeBooking(data.slot, data.username, change, actor)
   })
 
 export const moveLaundryBooking = createServerFn({ method: "POST" })

@@ -54,40 +54,61 @@ export function HourPanel({
     )
     .map((f) => f.machine)
 
-  const save = (username: string, next: number[]) =>
-    change.mutate({ slot, username, machines: next })
+  const save = (username: string, add: number[], remove: number[] | "all") =>
+    change.mutate({ slot, username, add, remove })
 
   return (
     <Panel
       title={`${dayName(slot.day, data.today)} ${hourRange(slot.hour)}, ${roomName(slot.room)}`}
       onClose={onClose}
     >
-      {[...groupBy(bookings, (b) => b.username)].map(([username, own]) => (
-        <div key={username} className="laundry-person">
-          <span>
-            {own[0].name}, maskin {machineList(own.map((b) => b.machine))}
-          </span>
-          {data.isAdmin && username !== data.username && (
-            <span className="laundry-person-actions">
-              <button
-                type="button"
-                className="btn btn-default btn-xs"
-                disabled={isWorking}
-                onClick={() => save(username, [])}
-              >
-                Fjern
-              </button>
-              <PersonSelect
-                people={data.people}
-                label={`Gi tiden til ${own[0].name} til en annen`}
-                placeholder="Bytt person"
-                value=""
-                onChange={(to) => move.mutate({ slot, from: username, to })}
-              />
+      {[...groupBy(bookings, (b) => b.username)].map(([username, own]) => {
+        const { name } = own[0]
+        const booked = own.map((b) => b.machine)
+        return (
+          <div key={username} className="laundry-person">
+            <span>
+              {name}, maskin {machineList(booked)}
             </span>
-          )}
-        </div>
-      ))}
+            {data.isAdmin && username !== data.username && (
+              <span className="laundry-person-actions">
+                {booked.length > 1 && (
+                  <>
+                    Fjern
+                    {booked.map((m) => (
+                      <button
+                        key={m}
+                        type="button"
+                        className="btn btn-default btn-xs"
+                        aria-label={`Fjern ${name} fra maskin ${m}`}
+                        disabled={isWorking}
+                        onClick={() => save(username, [], [m])}
+                      >
+                        {m}
+                      </button>
+                    ))}
+                  </>
+                )}
+                <button
+                  type="button"
+                  className="btn btn-default btn-xs"
+                  disabled={isWorking}
+                  onClick={() => save(username, [], "all")}
+                >
+                  {booked.length > 1 ? "Fjern alle" : "Fjern"}
+                </button>
+                <PersonSelect
+                  people={data.people}
+                  label={`Gi tiden til ${name} til en annen`}
+                  placeholder="Bytt person"
+                  value=""
+                  onChange={(to) => move.mutate({ slot, from: username, to })}
+                />
+              </span>
+            )}
+          </div>
+        )
+      })}
       {bookings.length === 0 && !canChange && <p>Ingen hadde bestilt.</p>}
 
       {canChange && data.isAdmin && added.length > 0 && (
@@ -109,7 +130,9 @@ export function HourPanel({
               className="btn btn-primary"
               disabled={isWorking}
               onClick={() =>
-                save(person, person === data.username ? machines : added)
+                person === data.username
+                  ? save(person, machines, "all")
+                  : save(person, added, [])
               }
             >
               {mine.length > 0 && person === data.username
@@ -122,7 +145,7 @@ export function HourPanel({
               type="button"
               className="btn btn-default"
               disabled={isWorking}
-              onClick={() => save(data.username, [])}
+              onClick={() => save(data.username, [], "all")}
             >
               Gi fra meg tiden
             </button>
